@@ -5,7 +5,6 @@ load_dotenv()
 
 raw_db_url = os.getenv("DATABASE_URL", "").strip()
 
-# Strip accidental "psql '...'" or surrounding quotes
 if raw_db_url.startswith("psql "):
     raw_db_url = raw_db_url[5:].strip()
 raw_db_url = raw_db_url.strip("'").strip('"').strip()
@@ -14,7 +13,9 @@ if not raw_db_url:
     raw_db_url = "sqlite:///./krikbuzz.db"
 
 if raw_db_url.startswith("postgres://"):
-    raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
+    raw_db_url = raw_db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif raw_db_url.startswith("postgresql://"):
+    raw_db_url = raw_db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 DATABASE_URL = raw_db_url
 
