@@ -4,8 +4,9 @@ import {
   User, RefreshCw, AlertCircle, CheckCircle2, ShieldAlert
 } from 'lucide-react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-const WS_URL = import.meta.env.VITE_WS_URL || 'ws://localhost:8000';
+const API_URL = (import.meta.env.VITE_API_URL || 'https://krikbuzz-live-api.onrender.com').replace(/\/$/, '');
+const WS_URL = (import.meta.env.VITE_WS_URL || 'wss://krikbuzz-live-api.onrender.com').replace(/\/$/, '');
+
 const MATCH_ID = 'demo';
 
 export default function App() {
