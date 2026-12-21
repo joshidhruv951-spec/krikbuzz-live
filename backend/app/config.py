@@ -3,9 +3,20 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./krikbuzz.db")
-if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+raw_db_url = os.getenv("DATABASE_URL", "").strip()
+
+# Strip accidental "psql '...'" or surrounding quotes
+if raw_db_url.startswith("psql "):
+    raw_db_url = raw_db_url[5:].strip()
+raw_db_url = raw_db_url.strip("'").strip('"').strip()
+
+if not raw_db_url:
+    raw_db_url = "sqlite:///./krikbuzz.db"
+
+if raw_db_url.startswith("postgres://"):
+    raw_db_url = raw_db_url.replace("postgres://", "postgresql://", 1)
+
+DATABASE_URL = raw_db_url
 
 JWT_SECRET = os.getenv("JWT_SECRET", "krikbuzz-dev-secret-change-in-prod")
 JWT_ALGORITHM = "HS256"
